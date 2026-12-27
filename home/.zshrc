@@ -38,6 +38,7 @@ fzf_tab="$HOME/.local/share/zsh/fzf-tab/fzf-tab.plugin.zsh"
 if command -v fzf >/dev/null 2>&1 && [ -f "$fzf_tab" ]; then
     source "$fzf_tab"
     zstyle ':completion:*' menu no
+    zstyle ':fzf-tab:*' fzf-flags --height=40% --layout=reverse --border
 fi
 
 if command -v zoxide >/dev/null 2>&1; then

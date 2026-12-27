@@ -142,6 +142,28 @@ install_fzf_tab() {
     git clone --depth 1 https://github.com/Aloxaf/fzf-tab.git "$target"
 }
 
+install_bash_fzf_completion() {
+    local target="$HOME/.local/share/bash/fzf-tab-completion"
+
+    if ! command -v fzf >/dev/null 2>&1; then
+        printf 'fzf not found; skipping Bash fzf completion. Install fzf and rerun bootstrap.\n'
+        return 0
+    fi
+    if [ -f "$target/bash/fzf-bash-completion.sh" ]; then
+        printf 'Bash fzf completion found at %s\n' "$target"
+        return 0
+    fi
+    if [ -e "$target" ]; then
+        die "Bash fzf completion install path exists but is not a plugin checkout: $target"
+    fi
+    if [ "$DRY_RUN" -eq 1 ]; then
+        printf '[dry-run] Would clone Bash fzf completion into %s\n' "$target"
+        return 0
+    fi
+    mkdir -p "$(dirname "$target")"
+    git clone --depth 1 https://github.com/lincheney/fzf-tab-completion.git "$target"
+}
+
 json_has_field_value() {
     local json="$1" field="$2" value="$3" pattern
     pattern="\"$field\"[[:space:]]*:[[:space:]]*\"$value\"([[:space:]]*[,}])"
@@ -346,6 +368,7 @@ done
 
 install_codex_skills
 install_fzf_tab
+install_bash_fzf_completion
 configure_vscode
 
 if [ "$PLATFORM" = osx ]; then
