@@ -3,13 +3,25 @@
 # Bash compatibility entrypoint.
 . "$HOME/.shell_common"
 
+# macOS ships Bash 3, but the completion plugin requires Bash 4 or newer.
+if [[ $- == *i* ]] && (( BASH_VERSINFO[0] < 4 )) && command -v brew >/dev/null 2>&1; then
+    newer_bash="$(brew --prefix bash 2>/dev/null)/bin/bash"
+    if [ "$newer_bash" != /bin/bash ] && [ -x "$newer_bash" ]; then
+        if shopt -q login_shell; then
+            exec "$newer_bash" -l
+        else
+            exec "$newer_bash" -i
+        fi
+    fi
+fi
+
 # Shell-specific interactive integrations.
 case "$-" in
     *i*)
         if command -v fzf >/dev/null 2>&1; then
             eval "$(fzf --bash)"
             bash_fzf_completion="$HOME/.local/share/bash/fzf-tab-completion/bash/fzf-bash-completion.sh"
-            if [ -f "$bash_fzf_completion" ]; then
+            if (( BASH_VERSINFO[0] >= 4 )) && [ -f "$bash_fzf_completion" ]; then
                 export FZF_COMPLETION_OPTS="${FZF_COMPLETION_OPTS:+$FZF_COMPLETION_OPTS }--height=40% --layout=reverse --border"
                 . "$bash_fzf_completion"
                 # The managed grep shim runs rg, whose flags differ from grep's.

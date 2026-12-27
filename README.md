@@ -15,6 +15,9 @@ macOS uses Homebrew. Ubuntu uses apt for system packages and Docker, plus
 Homebrew for CLI tools. WSL uses Docker Desktop integration; enable the distro
 under Docker Desktop **Settings > Resources > WSL Integration**.
 
+On macOS, interactive Bash uses Homebrew Bash when available: fuzzy completion
+requires a newer Bash than the one supplied by macOS.
+
 VS Code settings are symlinked on macOS and Ubuntu. In WSL, bootstrap replaces
 the Windows VS Code settings with the repository configuration. Existing files
 are backed up under `~/.dotfiles-backups/`.
