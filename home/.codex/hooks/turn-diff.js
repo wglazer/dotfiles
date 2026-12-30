@@ -297,6 +297,11 @@ function saveTurnDiff(paths) {
 }
 
 function handleHook(input) {
+  if (!gitRoot(input.cwd || process.cwd())) {
+    process.stdout.write('{}\n');
+    return;
+  }
+
   const paths = turnPaths(input);
   if (input.hook_event_name === 'UserPromptSubmit') {
     saveStartSnapshot(paths);
